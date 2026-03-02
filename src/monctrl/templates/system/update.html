@@ -1,0 +1,51 @@
+<div class="item-edit-btn-container">
+    <button class="btn btn-primary" onclick="togglePopupMenu('system-edit-container-{{ id }}')">
+        <img src="{{ url_for('static', filename='image/edit-icon.png')}}" class="btn-img" id="create-btn">
+    </button>
+
+    <button class="btn btn-primary" onclick="togglePopupMenu('system-delete-container-{{ id }}')">
+        <img src="{{ url_for('static', filename='image/trash-icon.png')}}" class="btn-img" id="create-btn">
+    </button>
+</div>
+
+<div class="overlay" id="system-delete-container-{{ id }}">
+    <div class="centralized-div border rounded p-3 shadow-sm bg-white">
+        <p>Are you sure you want to delete system {{ system_name }}?</p>
+        <table>
+            <tr>
+                <td>
+                    <form method="get" action="{{ url_for('delete_system', system_id=id) }}">
+                        <button class="btn btn-primary">
+                            <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
+                        </button>
+                    </form>
+                </td>
+                <td>
+                    <button class="btn btn-primary" id="cancel-btn" onclick="togglePopupMenu('system-delete-container-{{ id }}')">
+                        <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="create-btn">
+                    </button>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+<div class="overlay" id="system-edit-container-{{ id }}">
+    <div class="centralized-div">
+        <form action="{{ url_for('update_system', system_id=id) }}" method="post">
+            <fieldset>
+                <legend>Name</legend>
+                <input type="text" class="form-control" name="name" value="{{ system_name }}">
+            </fieldset>
+
+            <div class="btn-container">
+                <button class="btn btn-primary" type="submit">
+                <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
+                </button>
+                <button type="button" class="btn btn-primary" onclick="togglePopupMenu('system-edit-container-{{ id }}')">
+                    <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

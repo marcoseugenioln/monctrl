@@ -1,0 +1,36 @@
+<div class="item-container border rounded p-3 shadow-sm bg-white">
+    <table>
+        <tr><td>ID</td><td>{{ effector_id }}</td></tr>
+        <tr><td>IP</td><td>{{ ip }}</td></tr>
+        <tr><td>Name</td><td>{{ name }}</td></tr>
+        <tr><td>Type</td><td>{{ effector_types[effector_type_id - 1][1] }}</td></tr>
+
+        {% if bounded == 1 %}
+            <tr><td>Bounded</td><td>{{ bounded }}</td></tr>
+            <tr><td>Bounded Sensor</td><td>{{ bounded_sensor_id }}</td></tr>
+            <tr><td>Threshold</td><td>{{ threshold }}</td></tr>
+        {% endif %}
+
+        {% if scheduled == 1 %}
+            <tr><td>Scheduled</td><td>{{ scheduled }}</td></tr>
+            <tr><td>ON Time</td><td>{{ on_time }}</td></tr>
+            <tr><td>OFF Time</td><td>{{ off_time }}</td></tr>
+        {% endif %}
+
+        <tr><td>Normal ON</td><td>{{ normal_on }}</td></tr>
+
+        <tr><td>Datetime</td><td class="effector-time" data-effector-id="{{ effector_id }}">{{ last_request }}</td></tr>
+        
+        <tr>
+            <td>Power ON</td>
+            <td>
+                <div class="effector-status-wrapper" data-effector-id="{{ effector_id }}">
+                    <div class="effector-on" style="display: {% if power_on == 1 %}block{% else %}none{% endif %};"></div>
+                    <div class="effector-off" style="display: {% if power_on == 1 %}none{% else %}block{% endif %};"></div>
+                </div>
+            </td>
+        </tr>
+        </tr>
+    </table>
+    {% include 'effector/update.html'%}
+</div>

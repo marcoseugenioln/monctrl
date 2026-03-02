@@ -1,0 +1,30 @@
+<div class="system-container" id="system-container-{{ id }}">
+
+    <div class="system-info-container border rounded p-3 shadow-sm bg-white">
+        <table>
+            <tr><td>ID</td><td>{{ id }}</td></tr>
+            <tr><td>Name</td><td>{{ system_name }}</td></tr>
+        </table>
+        {% include 'system/update.html'%}
+    </div>
+    
+    <div class="system-item-container border rounded p-3 shadow-sm bg-white">
+        <legend>Sensors</legend>
+        {% include '/sensor/create.html'%}
+        <div class="system-item-scroll-container border rounded p-3 shadow-sm bg-white">
+            {% for sensor_id, system_id, ip, name, sensor_type_id, data_retention_days in sensors[id] %}
+                {% include '/sensor/index.html'%}
+            {% endfor %}
+        </div>
+    </div>
+
+    <div class="system-item-container border rounded p-3 shadow-sm bg-white">
+        <legend>Effectors</legend>
+        {% include '/effector/create.html'%}
+        <div class="system-item-scroll-container border rounded p-3 shadow-sm bg-white">
+            {% for effector_id, system_id, effector_type_id, name, ip, normal_on, power_on, scheduled, on_time, off_time, bounded, bounded_sensor_id, threshold, last_request in effectors[id] %}
+                {% include '/effector/index.html'%}
+            {% endfor %}
+        </div>
+    </div>
+</div>

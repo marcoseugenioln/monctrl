@@ -1,0 +1,23 @@
+
+<button class="btn btn-primary" onclick="togglePopupMenu('system-create-panel')">
+    <img src="{{ url_for('static', filename='image/create-icon.png')}}" class="btn-img" id="create-btn">
+</button>
+
+<div class="overlay" id="system-create-panel">
+    <div class="centralized-div border rounded p-3 shadow-sm bg-white">
+        <form action="{{ url_for('create_system') }}" method="post">
+            <fieldset>
+                <legend>Name</legend>
+                <input type="text" class="form-control" name="name" placeholder="Grow name">
+            </fieldset>
+            <div class="btn-container">
+                <button class="btn btn-primary" type="submit">
+                    <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
+                </button>
+                <button type="button" class="btn btn-primary" onclick="togglePopupMenu('system-create-panel')">
+                    <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

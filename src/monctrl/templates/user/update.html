@@ -1,0 +1,49 @@
+<div name="user-{{ id }}">
+    <tr>
+        <form action="{{ url_for('delete_user', id=id) }}" method="post">
+    
+            <td><label>{{ id }}</label></td>
+    
+            <td><input type="text" class="form-control" name="email" value="{{ email }}"></td>
+            <td><input type="password" class="form-control" name="new_password" value="password"></td>
+    
+            {% if is_admin %}
+                <td>
+                    <select class="form-select" name="is_admin">
+                        {% if get_admin(id) %}
+                            <option value="0">Usuário</option>
+                            <option value="1" selected>Administrador</option>
+                        {% else %}
+                            <option value="0" selected>Usuário</option>
+                            <option value="1">Administrador</option>
+                        {% endif %}
+                    </select>
+                </td>
+            {% else %}
+                <input name="is_admin" type="hidden" value="0"></label>
+    
+                <td>
+                    <select class="form-select" disabled>
+                        <option value="0" selected>Usuário</option>
+                    </select>
+                </td>
+            {% endif %}
+    
+            <td>
+                <button class="btn btn-primary">
+                    <img src="{{ url_for('static', filename='image/edit-icon.png')}}" class="btn-img" id="create-btn">
+                </button>
+            </td>
+        </form>
+    
+        {% if is_admin %}
+            <form method="get" action="{{ url_for('delete_user', id=id) }}">
+                <td>
+                    <button class="btn btn-primary">
+                        <img src="{{ url_for('static', filename='image/trash-icon.png')}}" class="btn-img" id="create-btn">
+                    </button>
+                </td>
+            </form>
+        {% endif %}
+    </tr>
+</div>

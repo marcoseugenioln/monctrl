@@ -1,0 +1,20 @@
+<div class="header-container">
+    <form method="get" action="{{ url_for('index') }}">
+        <button title="home" class="btn btn-primary" name="home-button">
+            <img src="{{ url_for('static', filename='image/home-page-icon.png')}}" class="btn-img" id="home-btn">
+        </button>
+    </form>
+
+    <form method="get" action="{{ url_for('user') }}">
+        <button class="btn btn-primary" name="logout-button">
+            <img src="{{ url_for('static', filename='image/user-icon.png')}}" class="btn-img" id="logout-btn">
+        </button>
+    </form>
+
+     <form method="get" action="{{ url_for('logout') }}">
+        <button class="btn btn-primary" name="logout-button">
+            <img src="{{ url_for('static', filename='image/logout-icon.png')}}" class="btn-img" id="logout-btn">
+        </button>
+    </form>
+
+</div>
