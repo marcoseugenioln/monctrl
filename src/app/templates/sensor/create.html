@@ -1,5 +1,5 @@
 
-<button class="btn btn-primary" onclick="togglePopupMenu('sensor-create-container-{{ id }}')">
+<button class="btn btn-primary" data-action="toggle" data-target="sensor-create-container-{{ id }}">
     <img src="{{ url_for('static', filename='image/create-icon.png')}}" class="btn-img" id="create-btn">
 </button>
 <div class="overlay" id="sensor-create-container-{{ id }}">
@@ -23,7 +23,7 @@
                 <button class="btn btn-primary" type="submit">
                     <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
                 </button>
-                <button type="button" class="btn btn-primary" onclick="togglePopupMenu('sensor-create-container-{{ id }}')">
+                <button type="button" class="btn btn-primary" data-action="toggle" data-target="sensor-create-container-{{ id }}">
                     <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
                 </button>
             </div>
