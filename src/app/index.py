@@ -331,7 +331,6 @@ def update_effector(system_id, effector_id):
 @app.route('/effector/data/<effector_id>', methods=['GET', 'POST'])
 def effector_data(effector_id):
     effector_data = db.get_effector(effector_id)
-    db.update_effector_request_time(effector_id)
     
     if not effector_data or len(effector_data) == 0:
         return "0"
@@ -339,31 +338,43 @@ def effector_data(effector_id):
     effector = effector_data[0]
     id, system_id, effector_type_id, name, ip, normal_on, power_on, scheduled, on_time, off_time, bounded, bounded_sensor_id, threshold, last_request = effector
     
-    is_scheduled = bool(scheduled)
-    is_bounded = bool(bounded)
-    is_normal_on = bool(normal_on)
-    is_scheduled_time = True
-    is_passed_threshold = True
-    activate = False
+    is_scheduled = bool(scheduled) == True
+    is_bounded = bool(bounded) == True
+    is_normal_on = bool(normal_on) == True
+    current_power_on = bool(power_on)
 
     if is_scheduled:
-        on_time = (datetime.datetime.min + on_time).time() if isinstance(on_time, datetime.timedelta) else None
-        off_time = (datetime.datetime.min + off_time).time() if isinstance(off_time, datetime.timedelta) else None
-        current_time = datetime.datetime.now().time()
-        is_scheduled_time = (current_time >= on_time) and (current_time <= off_time)
-        activate = is_scheduled_time
+        if isinstance(on_time, datetime.timedelta):
+            on_time = (datetime.datetime.min + on_time).time()
+        if isinstance(off_time, datetime.timedelta):
+            off_time = (datetime.datetime.min + off_time).time()
 
-    if is_bounded:
+        now = datetime.datetime.now().time()
+
+        pass_on_time = now >= on_time
+        before_off_time = now <= off_time
+        current_power_on = pass_on_time and before_off_time
+
+        if is_normal_on:
+            current_power_on = not current_power_on
+
+    elif is_bounded:
         sensor_value = db.get_last_sensor_data_value(bounded_sensor_id)
-
         if sensor_value and len(sensor_value) > 0:
-            is_passed_threshold = sensor_value[0][0] >= threshold
+            current_power_on = sensor_value[0][0] >= threshold
+            if is_normal_on:
+                current_power_on = not current_power_on
+        else:
+            current_power_on = False
 
-    activate = (is_scheduled_time and is_passed_threshold)
+    else:
+        current_power_on = is_normal_on
         
-    db.set_effector_power_on(effector_id, activate)
+    db.set_effector_power_on(effector_id, current_power_on)
 
-    return str(int(activate))
+    db.update_effector_request_time(effector_id)
+
+    return str(int(current_power_on))
 
 @app.route('/sensor/status')
 def api_sensors_last_data():
