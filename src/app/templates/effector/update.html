@@ -1,8 +1,8 @@
 <div class="item-edit-btn-container">
-    <button class="btn btn-primary" onclick="togglePopupMenu('effector-edit-container-{{ effector_id }}')">
+    <button class="btn btn-primary" data-action="toggle" data-target="effector-edit-container-{{ effector_id }}">
         EDIT
     </button>
-    <button class="btn btn-primary" onclick="togglePopupMenu('effector-delete-container-{{ effector_id }}')">
+    <button class="btn btn-primary" data-action="toggle" data-target="effector-delete-container-{{ effector_id }}">
         DELETE
     </button>
 </div>
@@ -20,7 +20,7 @@
                     </form>
                 </td>
                 <td>
-                    <button class="btn btn-primary" id="cancel-btn" onclick="togglePopupMenu('effector-delete-container-{{ effector_id }}')">
+                    <button class="btn btn-primary" id="cancel-btn" data-action="toggle" data-target="effector-delete-container-{{ effector_id }}">
                         <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
                     </button>
                 </td>
@@ -37,7 +37,7 @@
             </fieldset>
 
             <fieldset>
-                <legend>Effector Type</legend>
+                <legend>Type</legend>
                 <select id="effector-type-id-{{ effector_id }}" class="form-select" name="effector_type_id">
                     {% for etid, etname, etdescription in effector_types %}
                         {% if etid == effector_types[effector_type_id - 1][0] %}
@@ -66,12 +66,12 @@
             <fieldset>
                 <legend>Bound</legend>
                 {% if scheduled == 1 %}
-                    <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" onchange="boundCheckboxChanged('{{ effector_id }}')" disabled>
+                    <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}" disabled>
                 {% else %}
                     {% if bounded == 1 %}
-                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" onchange="boundCheckboxChanged('{{ effector_id }}')" checked>
+                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}" checked>
                     {% else %}
-                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" onchange="boundCheckboxChanged('{{ effector_id }}')">
+                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}">
                     {% endif %}
                 {% endif %}
             </fieldset>
@@ -143,12 +143,12 @@
             <fieldset>
                 <legend>Schedule</legend>
                 {% if bounded == 1 %}
-                    <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" onchange="scheduleCheckboxChanged('{{ effector_id }}')" disabled>
+                    <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" data-action="scheduled-checkbox-changed" data-target="{{ effector_id }}" disabled>
                 {% else %}
                     {% if scheduled == 1 %}
-                        <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" onchange="scheduleCheckboxChanged('{{ effector_id }}')" checked>
+                        <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" data-action="scheduled-checkbox-changed" data-target="{{ effector_id }}" checked>
                     {% else %}
-                        <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" onchange="scheduleCheckboxChanged('{{ effector_id }}')">
+                        <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" data-action="scheduled-checkbox-changed" data-target="{{ effector_id }}">
                     {% endif %}
                 {% endif %}
             </fieldset>
@@ -177,7 +177,7 @@
                 <button class="btn btn-primary" type="submit">
                     <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
                 </button>
-                <button type="button" class="btn btn-primary" onclick="togglePopupMenu('effector-edit-container-{{ effector_id }}')">
+                <button type="button" class="btn btn-primary" data-action="toggle" data-target="effector-edit-container-{{ effector_id }}">
                     <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
                 </button>
             </div>
