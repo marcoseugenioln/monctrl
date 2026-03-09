@@ -550,34 +550,59 @@ class Database():
         finally:
             session.close()
 
-    def get_all_sensors_last_data(self):
-        """Retorna os últimos dados de todos os sensores"""
-        query = """
-        SELECT s.id, sd.value, sd.datetime 
-        FROM sensor s 
-        LEFT JOIN sensor_data sd ON s.id = sd.sensor_id 
-        WHERE sd.datetime = (SELECT MAX(datetime) FROM sensor_data WHERE sensor_id = s.id)
-        OR sd.datetime IS NULL
-        """
-        return self.execute_query(query)
+    def get_user_sensors_data(self, user_id, limit=100000):
+        session = self._get_session()
+        try:
+            # Buscar dados de sensores do usuário ordenados por data mais recente
+            sensor_data = session.query(SensorData)\
+                .join(Sensor, SensorData.sensor_id == Sensor.id)\
+                .join(System, Sensor.system_id == System.id)\
+                .filter(System.user_id == user_id)\
+                .order_by(SensorData.datetime.asc())\
+                .limit(limit)\
+                .all()
+            
+            # Formatar retorno: [sensor_id, value, timestamp]
+            formatted_data = []
+            for data in sensor_data:
+                formatted_data.append([
+                    data.sensor_id,
+                    float(data.value),
+                    data.datetime.strftime('%Y-%m-%d %H:%M:%S')
+                ])
+            
+            return formatted_data
+            
+        except SQLAlchemyError as e:
+            print(f"Erro ao buscar dados dos sensores do usuário {user_id}: {e}")
+            return []
+            
+        finally:
+            session.close()
 
-    def get_all_effectors_status(self):
-        """Retorna o status atual de todos os efetores"""
-        query = "SELECT id, power_on, last_request FROM effector"
-        return self.execute_query(query)
-
-    def get_sensor_last_data(self, sensor_id):
-        """Retorna o último dado de um sensor específico"""
-        query = """
-        SELECT value, datetime 
-        FROM sensor_data 
-        WHERE sensor_id = %s 
-        ORDER BY datetime DESC 
-        LIMIT 1
-        """
-        return self.execute_query(query, (sensor_id,))
-
-    def get_effector_status(self, effector_id):
-        """Retorna o status atual de um efetor específico"""
-        query = "SELECT power_on, last_request FROM effector WHERE id = %s"
-        return self.execute_query(query, (effector_id,))
+    def get_user_effectors_data(self, user_id):
+        session = self._get_session()
+        try:
+            # Buscar atuadores pertencentes aos sistemas do usuário
+            effectors = session.query(Effector)\
+                .join(System, Effector.system_id == System.id)\
+                .filter(System.user_id == user_id)\
+                .all()
+            
+            # Formatar retorno: [id, power_on, last_request]
+            formatted_data = []
+            for effector in effectors:
+                formatted_data.append([
+                    effector.id,
+                    effector.power_on,
+                    effector.last_request.strftime('%Y-%m-%d %H:%M:%S')
+                ])
+            
+            return formatted_data
+            
+        except SQLAlchemyError as e:
+            print(f"Erro ao buscar effectors do usuário {user_id}: {e}")
+            return []
+            
+        finally:
+            session.close()

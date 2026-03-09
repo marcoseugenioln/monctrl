@@ -13,3 +13,24 @@ export async function getEffectors() {
     }
     return await response.json();
 }
+
+export async function deleteSystem(systemId) {
+    try {
+        const response = await fetch(`/system/delete/${systemId}`, {
+            method: "DELETE"
+        });
+
+        if (!response.ok) {
+            throw new Error("Failed to delete system");
+        }
+
+        console.log("System deleted");
+
+        // recarrega a página
+        location.reload();
+
+    } catch (error) {
+        console.error("Error deleting system:", error);
+        alert("Error deleting system");
+    }
+}

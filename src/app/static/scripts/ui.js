@@ -1,5 +1,6 @@
 import { createSensorChart } from "./charts.js";
 import { showSensorChartModal } from "./charts.js"; 
+import { deleteSystem } from "./api.js"
 
 export function renderSensorCharts(sensorId, historyData){
 
@@ -20,7 +21,7 @@ export function renderSensors(sensors) {
         );
 
         const timeElement = document.querySelector(
-            `.sensor-time[data-sensor-id="${id}"]`
+            `.datetime[data-sensor-id="${id}"]`
         );
 
         if (valueElement) {
@@ -31,7 +32,7 @@ export function renderSensors(sensors) {
         if (timeElement && data.timestamp) {
             const date = new Date(data.timestamp);
 
-            timeElement.textContent = date.toLocaleTimeString();
+            timeElement.textContent = date.toLocaleString();;
         }
     }
 }
@@ -43,6 +44,7 @@ export function renderEffectors(effectors) {
         const wrapper = document.querySelector(
             `.effector-status-wrapper[data-effector-id="${id}"]`
         );
+        
 
         if (!wrapper) continue;
 
@@ -55,6 +57,16 @@ export function renderEffectors(effectors) {
         } else {
             onElement.style.display = "none";
             offElement.style.display = "block";
+        }
+
+        const timeElement = document.querySelector(
+            `.datetime[data-effector-id="${id}"]`
+        );
+
+        if (timeElement && data.last_request) {
+            const date = new Date(data.last_request);
+
+            timeElement.textContent = date.toLocaleString();
         }
     }
 }
@@ -125,22 +137,23 @@ export function initUI() {
             case "plot":
                 const sensorId = button.dataset.sensorId;
                 const sensorName = button.dataset.sensorName;
-
                 const sensorData = JSON.parse(button.dataset.sensorData);
-
                 showSensorChartModal(sensorId, sensorName, sensorData);
                 break;
+
             case "bounded-checkbox-changed":
                 boundCheckboxChanged(button.dataset.target);
                 break;
+
             case "scheduled-checkbox-changed":
                 scheduleCheckboxChanged(button.dataset.target);
                 break;
+
+            case "delete-system":
+                deleteSystem(button.dataset.target);
+
             default:
                 break;
         }
-
-
     });
-
 }

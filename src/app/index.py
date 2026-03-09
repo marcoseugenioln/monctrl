@@ -235,12 +235,14 @@ def update_system(system_id):
         db.update_system(system_id, request.form['name'])
     return redirect(url_for('index'))
 
-@app.route('/system/delete/<system_id>', methods=['GET', 'POST'])
+@app.route('/system/delete/<system_id>', methods=['DELETE'])
 def delete_system(system_id):
     if 'logged_in' not in session:
         return redirect(url_for('login'))
     
-    db.execute_query("DELETE FROM system WHERE id = %s", (system_id,))
+    print(system_id)
+    
+    db.delete_system(system_id)
     return redirect(url_for('index'))
 
 ################################################################################################## 
@@ -371,18 +373,16 @@ def effector_data(effector_id):
         current_power_on = is_normal_on
         
     db.set_effector_power_on(effector_id, current_power_on)
-
     db.update_effector_request_time(effector_id)
 
     return str(int(current_power_on))
-
+##################################################################################################
 @app.route('/sensor/status')
 def api_sensors_last_data():
     if 'logged_in' not in session:
         return jsonify({'error': 'Not authenticated'}), 401
-    
     try:
-        sensors_data = db.get_all_sensors_last_data()
+        sensors_data = db.get_user_sensors_data(session['user_id'])
         result = {}
         for sensor_id, value, timestamp in sensors_data:
             result[sensor_id] = {
@@ -398,9 +398,8 @@ def api_sensors_last_data():
 def api_effectors_status():
     if 'logged_in' not in session:
         return jsonify({'error': 'Not authenticated'}), 401
-    
     try:
-        effectors_data = db.get_all_effectors_status()
+        effectors_data = db.get_user_effectors_data(session['user_id'])
         result = {}
         for effector_id, power_on, last_request in effectors_data:
             result[effector_id] = {
@@ -409,8 +408,8 @@ def api_effectors_status():
             }
         return jsonify(result)
     except Exception as e:
-        print(f"Erro ao buscar status dos efetores: {e}")
+        print(f"Erro ao buscar status dos atuadores: {e}")
         return jsonify({})
 
 if __name__ == '__main__':
-    app.run(host='192.168.1.7', debug=True)
+    app.run(host='192.168.1.10', debug=True)

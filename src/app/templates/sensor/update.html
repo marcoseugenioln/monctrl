@@ -1,16 +1,16 @@
 <div class="item-edit-btn-container">
-    <button class="btn btn-sm btn-info" 
+    <button class="btn btn-primary" 
             data-action="plot" 
             data-sensor-id="{{ sensor_id }}" 
             data-sensor-name="{{ name }}" 
             data-sensor-data='{{ sensor_data[system_id][sensor_id] | tojson }}'>
-        CHART
+        <img src="{{ url_for('static', filename='image/chart-icon.png')}}" class="btn-img" id="create-btn">
     </button>
     <button class="btn btn-primary" data-action="toggle" data-target="sensor-edit-container-{{ sensor_id }}">
-        EDIT
+        <img src="{{ url_for('static', filename='image/edit-icon.png')}}" class="btn-img" id="create-btn">
     </button>
     <button class="btn btn-primary" data-action="toggle" data-target="sensor-delete-container-{{ sensor_id }}">
-        DELETE
+        <img src="{{ url_for('static', filename='image/trash-icon.png')}}" class="btn-img" id="create-btn">
     </button>
 </div>
 

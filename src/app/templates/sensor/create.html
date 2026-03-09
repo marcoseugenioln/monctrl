@@ -3,7 +3,7 @@
     <img src="{{ url_for('static', filename='image/create-icon.png')}}" class="btn-img" id="create-btn">
 </button>
 <div class="overlay" id="sensor-create-container-{{ id }}">
-    <div class="centralized-div">
+    <div class="centralized-div border rounded p-3 shadow-sm bg-white">
         <form action="{{ url_for('create_sensor', system_id=id) }}" method="post">
 
             <fieldset>

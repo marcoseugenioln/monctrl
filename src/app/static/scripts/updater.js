@@ -13,11 +13,8 @@ export class AutoUpdater {
     }
 
     async loop() {
-
         while (true) {
-
             try {
-
                 const sensors = await getSensors();
                 updateSensors(sensors);
                 renderSensors(AppState.sensors);
@@ -27,11 +24,8 @@ export class AutoUpdater {
                 renderEffectors(AppState.effectors);
 
             } catch (error) {
-
                 console.error("Updater error:", error);
-
             }
-
             await new Promise(r => setTimeout(r, this.interval));
         }
     }

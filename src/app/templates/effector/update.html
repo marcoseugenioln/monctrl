@@ -1,9 +1,9 @@
 <div class="item-edit-btn-container">
     <button class="btn btn-primary" data-action="toggle" data-target="effector-edit-container-{{ effector_id }}">
-        EDIT
+        <img src="{{ url_for('static', filename='image/edit-icon.png')}}" class="btn-img" id="create-btn">
     </button>
     <button class="btn btn-primary" data-action="toggle" data-target="effector-delete-container-{{ effector_id }}">
-        DELETE
+        <img src="{{ url_for('static', filename='image/trash-icon.png')}}" class="btn-img" id="create-btn">
     </button>
 </div>
 
@@ -29,158 +29,103 @@
     </div>
 </div>
 <div class="overlay" id="effector-edit-container-{{ effector_id }}">
-    <div class="centralized-div border rounded p-3 shadow-sm bg-white">
-        <form action="{{ url_for('update_effector', system_id = id, effector_id = effector_id) }}" method="post">
-            <fieldset>
-                <legend>Name</legend>
-                <input type="text" class="form-control" name="name" value="{{ name }}">
-            </fieldset>
-
-            <fieldset>
-                <legend>Type</legend>
-                <select id="effector-type-id-{{ effector_id }}" class="form-select" name="effector_type_id">
-                    {% for etid, etname, etdescription in effector_types %}
-                        {% if etid == effector_types[effector_type_id - 1][0] %}
-                            <option value="{{ etid }}" selected>{{ etname }}</option>
-                        {% else %}
-                            <option value="{{ etid }}">{{ etname }}</option>
-                        {% endif %}
-                    {% endfor %}
-                </select>
-            </fieldset>
-
-            <fieldset>
-                <legend>Device IP</legend>
-                <input type="text" class="form-control" name="ip" value="{{ ip }}">
-            </fieldset>
-
-            <fieldset>
-                <legend>Normal On</legend>
-                {% if normal_on == 1 %}
-                    <input type="checkbox" class="form-check-input" name="normal_on" value="{{ normal_on }}" checked>
-                {% else %}
-                    <input type="checkbox" class="form-check-input" name="normal_on" value="{{ normal_on }}">
-                {% endif %}
-            </fieldset>
-
-            <fieldset>
-                <legend>Bound</legend>
-                {% if scheduled == 1 %}
-                    <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}" disabled>
-                {% else %}
-                    {% if bounded == 1 %}
-                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}" checked>
-                    {% else %}
-                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}">
-                    {% endif %}
-                {% endif %}
-            </fieldset>
-
-            {% if bounded == 1 %}
+    <div class="centralized-div system-item-scroll-container border rounded p-3 shadow-sm bg-white" style="max-width: fit-content;">
+            <form action="{{ url_for('update_effector', system_id = id, effector_id = effector_id) }}" method="post">
                 <fieldset>
-                    <legend>Sensor</legend>
-                    <select id="bounded-sensor-id-{{ effector_id }}" class="form-select" name="bounded_sensor_id" >
-                        {% for sensor_id, system_id, sensor_ip, sensor_name, sensor_sensor_type_id, last_value in sensors[id] %}
-                            {% if sensor_id == bounded_sensor_id %}
-                                <option value="{{ sensor_id }}" selected>
-                                    {{ sensor_name }} 
-                                    {% for stid, stname, stdescription in sensor_types %}
-                                        {% if stid == sensor_sensor_type_id %}
-                                            {{ stname }}
-                                        {% endif %}
-                                    {% endfor %}
-                                </option>
-                            {% else %}
-                                <option value="{{ sensor_id }}">
-                                    {{ sensor_name }} 
-                                    {% for stid, stname, stdescription in sensor_types %}
-                                        {% if stid == sensor_sensor_type_id %}
-                                            {{ stname }}
-                                        {% endif %}
-                                    {% endfor %}
-                                </option>
-                            {% endif %}
+                    <legend>Name</legend>
+                    <input type="text" class="form-control" name="name" value="{{ name }}">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Type</legend>
+                    <select id="effector-type-id-{{ effector_id }}" class="form-select" name="effector_type_id">
+                        {% for etid, etname, etdescription in effector_types %}
+                            <option value="{{ etid }}" {{ 'selected' if etid == effector_types[effector_type_id - 1][0] }}>{{ etname }}</option>
                         {% endfor %}
                     </select>
                 </fieldset>
-                <fieldset>
-                    <legend>Threshold</legend>
-                    <input id="threshold-{{ effector_id }}" type="number" class="form-control" name="threshold" value="{{ threshold }}" >
-                </fieldset>
-            {% else %}
-                <fieldset>
-                    <legend>Sensor</legend>
-                    <select id="bounded-sensor-id-{{ effector_id }}" class="form-select" name="bounded_sensor_id" disabled>
-                        {% for sensor_id, system_id, sensor_ip, sensor_name, sensor_sensor_type_id, last_value in sensors[id] %}
-                            {% if sensor_id == bounded_sensor_id %}
-                                <option value="{{ sensor_id }}" selected>
-                                    {{ sensor_name }} 
-                                    {% for stid, stname, stdescription in sensor_types %}
-                                        {% if stid == sensor_sensor_type_id %}
-                                            {{ stname }}
-                                        {% endif %}
-                                    {% endfor %}
-                                </option>
-                            {% else %}
-                                <option value="{{ sensor_id }}">
-                                    {{ sensor_name }} 
-                                    {% for stid, stname, stdescription in sensor_types %}
-                                        {% if stid == sensor_sensor_type_id %}
-                                            {{ stname }}
-                                        {% endif %}
-                                    {% endfor %}
-                                </option>
-                            {% endif %}
-                        {% endfor %}
-                    </select>
-                </fieldset>
-                <fieldset>
-                    <legend>Threshold</legend>
-                    <input id="threshold-{{ effector_id }}" type="number" class="form-control" name="threshold" value="{{ threshold }}" disabled>
-                </fieldset>
-            {% endif %}
 
-            <fieldset>
-                <legend>Schedule</legend>
-                {% if bounded == 1 %}
-                    <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" data-action="scheduled-checkbox-changed" data-target="{{ effector_id }}" disabled>
-                {% else %}
+                <fieldset>
+                    <legend>Device IP</legend>
+                    <input type="text" class="form-control" name="ip" value="{{ ip }}">
+                </fieldset>
+
+                <fieldset>
+                    <legend>Normal On</legend>
+                    <input type="checkbox" class="form-check-input" name="normal_on" value="{{ normal_on }}" {{ 'checked' if normal_on == 1 }}>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Bound</legend>
                     {% if scheduled == 1 %}
-                        <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" data-action="scheduled-checkbox-changed" data-target="{{ effector_id }}" checked>
+                        <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}" disabled>
                     {% else %}
-                        <input id="schedule-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="scheduled" value="{{ scheduled }}" data-action="scheduled-checkbox-changed" data-target="{{ effector_id }}">
+                        {% if bounded == 1 %}
+                            <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}" checked>
+                        {% else %}
+                            <input id="bound-checkbox-{{ effector_id }}" type="checkbox" class="form-check-input" name="bounded" value="{{ bounded }}" data-action="bounded-checkbox-changed" data-target="{{ effector_id }}">
+                        {% endif %}
                     {% endif %}
-                {% endif %}
-            </fieldset>
+                </fieldset>
 
-            {% if scheduled == 1 %}
+                <fieldset>
+                    <legend>Sensor</legend>
+                    <select id="bounded-sensor-id-{{ effector_id }}" class="form-select" name="bounded_sensor_id" {{ 'disabled' if bounded == 1 }}>
+                        {% for sensor_id, system_id, sensor_ip, sensor_name, sensor_sensor_type_id, last_value in sensors[id] %}
+                            <option value="{{ sensor_id }}" {{ 'selected' if sensor_id == bounded_sensor_id }}>
+                                {{ sensor_name }} 
+                                {% for stid, stname, stdescription in sensor_types %}
+                                    {% if stid == sensor_sensor_type_id %}
+                                        {{ stname }}
+                                    {% endif %}
+                                {% endfor %}
+                            </option>
+                        {% endfor %}
+                    </select>
+                </fieldset>
+                
+                <fieldset>
+                    <legend>Threshold</legend>
+                    <input id="threshold-{{ effector_id }}" type="number" class="form-control" name="threshold" value="{{ threshold }}" {{ 'disabled' if bounded == 1 }}>
+                </fieldset>
+
+                <fieldset>
+                    <legend>Schedule</legend>
+                        <input id="schedule-checkbox-{{ effector_id }}" 
+                            type="checkbox" 
+                            class="form-check-input" 
+                            name="scheduled" value="{{ scheduled }}" 
+                            data-action="scheduled-checkbox-changed" 
+                            data-target="{{ effector_id }}" 
+                            {{ 'disabled' if bounded == 1 }}
+                            {{ 'checked' if scheduled == 1 }}>
+
+                </fieldset>
+
                 <fieldset>
                     <legend>ON</legend>
-                    <input id="on-time-{{ effector_id }}" type="time" class="form-control" name="on_time" value="{{ on_time }}">
+                    <input id="on-time-{{ effector_id }}" 
+                        type="time" class="form-control" 
+                        name="on_time" 
+                        value="{{ on_time }}" 
+                        {{ 'disabled' if scheduled != 1 }} >
                 </fieldset>
                 <fieldset>
                     <legend>OFF</legend>
-                    <input id="off-time-{{ effector_id }}" type="time" class="form-control" name="off_time" value="{{ off_time }}">
+                    <input id="off-time-{{ effector_id }}" 
+                        type="time" class="form-control" 
+                        name="off_time" value="{{ off_time }}" 
+                        {{ 'disabled' if scheduled != 1 }} >
                 </fieldset>
-            {% else %}
-                <fieldset>
-                    <legend>ON</legend>
-                    <input id="on-time-{{ effector_id }}" type="time" class="form-control" name="on_time" value="{{ on_time }}" disabled>
-                </fieldset>
-                <fieldset>
-                    <legend>OFF</legend>
-                    <input id="off-time-{{ effector_id }}" type="time" class="form-control" name="off_time" value="{{ off_time }}" disabled>
-                </fieldset>
-            {% endif %}
 
-            <div class="btn-container">
-                <button class="btn btn-primary" type="submit">
-                    <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
-                </button>
-                <button type="button" class="btn btn-primary" data-action="toggle" data-target="effector-edit-container-{{ effector_id }}">
-                    <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
-                </button>
-            </div>
-        </form>
+                <div class="btn-container">
+                    <button class="btn btn-primary" type="submit">
+                        <img src="{{ url_for('static', filename='image/confirm-icon.png')}}" class="btn-img" id="create-btn">
+                    </button>
+                    <button type="button" class="btn btn-primary" data-action="toggle" data-target="effector-edit-container-{{ effector_id }}">
+                        <img src="{{ url_for('static', filename='image/cancel-icon.png')}}" class="btn-img" id="cancel-btn">
+                    </button>
+                </div>
+            </form>
     </div>
 </div>
